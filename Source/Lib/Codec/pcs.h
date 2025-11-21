@@ -1231,7 +1231,6 @@ typedef struct PictureControlSetInitData {
     uint8_t tf_strength;
     uint8_t kf_tf_strength;
     uint8_t noise_norm_strength;
-    double  psy_rd;
     uint8_t spy_rd;
     Bool    sharp_tx;
     uint8_t hbd_mds;
@@ -1240,6 +1239,7 @@ typedef struct PictureControlSetInitData {
     uint8_t luminance_qp_bias;
     Bool    chroma_grain;
     Bool    alt_tf_decay;
+    double  ac_bias;
 } PictureControlSetInitData;
 
 typedef struct Av1Comp {

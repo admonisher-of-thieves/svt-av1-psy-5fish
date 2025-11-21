@@ -223,7 +223,6 @@
 
 #define NOISE_NORM_STRENGTH_TOKEN "--noise-norm-strength"
 
-#define PSY_RD_TOKEN "--psy-rd"
 #define SPY_RD_TOKEN "--spy-rd"
 #define LOW_Q_TAPER_TOKEN "--low-q-taper"
 #define CHROMA_DISTORTION_TAPER_TOKEN "--chroma-distortion-taper"
@@ -237,6 +236,7 @@
 #define TF_NOISE_THR_TOKEN "--tf-noise-thr"
 #define CHROMA_GRAIN_TOKEN "--chroma-grain"
 #define ALT_TF_DECAY_TOKEN "--alt-tf-decay"
+#define AC_BIAS_TOKEN "--ac-bias"
 
 static EbErrorType validate_error(EbErrorType err, const char *token, const char *value) {
     switch (err) {
@@ -1339,10 +1339,6 @@ ConfigEntry config_entry_psy[] = {
      "[PSY] Noise normalization strength, default is 1 [0-4]",
      set_cfg_generic_token},
     {SINGLE_INPUT,
-     PSY_RD_TOKEN,
-     "[PSY] Psychovisual rate distortion strength, default is 0.5; high quality mode activated at >=0.6 [0.0-6.0]",
-     set_cfg_generic_token},
-    {SINGLE_INPUT,
      SPY_RD_TOKEN,
      "[PSY] Alternative psychovisual rate distortion pathways, default is 0 [0-2]; 1 = full, 2 = partial",
      set_cfg_generic_token},
@@ -1393,6 +1389,10 @@ ConfigEntry config_entry_psy[] = {
     {SINGLE_INPUT,
      ALT_TF_DECAY_TOKEN,
      "[EXP] Apply Tune 0/3 alt-ref TF decay tweak to any tune, default is 0 [0-1]",
+     set_cfg_generic_token},
+    {SINGLE_INPUT,
+     AC_BIAS_TOKEN,
+     "Strength of AC bias in rate distortion, default is 0.0 [0.0-8.0]",
      set_cfg_generic_token},
     // Termination
     {SINGLE_INPUT, NULL, NULL, NULL}};
@@ -1611,9 +1611,6 @@ ConfigEntry config_entry[] = {
     // Noise normalization strength
     {SINGLE_INPUT, NOISE_NORM_STRENGTH_TOKEN, "NoiseNormStrength", set_cfg_generic_token},
 
-    // Psy rd strength
-    {SINGLE_INPUT, PSY_RD_TOKEN, "PsyRd", set_cfg_generic_token},
-
     // Spy rd
     {SINGLE_INPUT, SPY_RD_TOKEN, "SpyRd", set_cfg_generic_token},
 	
@@ -1652,6 +1649,9 @@ ConfigEntry config_entry[] = {
 
     // Alt TF decay
     {SINGLE_INPUT, ALT_TF_DECAY_TOKEN, "AltTFDecay", set_cfg_generic_token},
+
+    // AC bias strength
+    {SINGLE_INPUT, AC_BIAS_TOKEN, "AcBias", set_cfg_generic_token},
 
     // Termination
     {SINGLE_INPUT, NULL, NULL, NULL}};
